@@ -1,0 +1,12 @@
+# One site per app. The upstream is the name the app joins the edge network with (see its compose
+# file). If an app is down, only its own site answers 502.
+
+{$TALLY_DOMAIN} {
+	encode gzip
+	reverse_proxy tally:3000
+}
+
+{$CROSSCHECK_DOMAIN} {
+	encode gzip
+	reverse_proxy crosscheck:8000
+}
