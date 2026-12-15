@@ -7,7 +7,8 @@ one, except the name of the shared Docker network.
 ```
 visitor ──HTTPS──▶ Caddy :443 (this project, ~/edge)
                      ├─ TALLY_DOMAIN      ──▶ tally:3000       (~/tally,      github.com/DannyBoyIL/Tally)
-                     └─ CROSSCHECK_DOMAIN ──▶ crosscheck:8000  (~/crosscheck, github.com/DannyBoyIL/Crosscheck)
+                     ├─ CROSSCHECK_DOMAIN ──▶ crosscheck:8000  (~/crosscheck, github.com/DannyBoyIL/Crosscheck)
+                     └─ CULPRIT_DOMAIN    ──▶ culprit:8080     (~/culprit,    github.com/DannyBoyIL/Culprit)
                          Docker network "edge"
 ```
 

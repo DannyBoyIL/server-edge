@@ -10,3 +10,8 @@
 	encode gzip
 	reverse_proxy crosscheck:8000
 }
+
+{$CULPRIT_DOMAIN} {
+	encode gzip
+	reverse_proxy culprit:8080
+}
