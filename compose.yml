@@ -1,6 +1,6 @@
 # The demo server's front door: the only container with ports 80 and 443. Caddy terminates HTTPS
 # (automatic Let's Encrypt certificates) and forwards each hostname to its app over the "edge"
-# network. The apps are separate compose projects (~/tally, ~/crosscheck) that join that network
+# network. The apps are separate compose projects (~/tally, ~/crosscheck, ~/culprit) that join that network
 # under a name; none of them knows about the others.
 #
 # Lives in ~/edge on the server next to Caddyfile and .env. Changes are rare: deployed by hand.
@@ -16,6 +16,7 @@ services:
       # Required: an empty site address would stop Caddy, and every app behind it.
       TALLY_DOMAIN: ${TALLY_DOMAIN:?set TALLY_DOMAIN in .env}
       CROSSCHECK_DOMAIN: ${CROSSCHECK_DOMAIN:?set CROSSCHECK_DOMAIN in .env}
+      CULPRIT_DOMAIN: ${CULPRIT_DOMAIN:?set CULPRIT_DOMAIN in .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data # certificates: keep this volume, or Caddy asks Let's Encrypt again
